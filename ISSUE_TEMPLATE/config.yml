@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全与隐私问题上报
+    url: https://github.com/open-ncut/.github/blob/main/SECURITY.md
+    about: 如发现安全漏洞或隐私泄露风险，请勿在公开 Issue 中披露，参阅安全说明联系维护者。
