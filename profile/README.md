@@ -1,36 +1,26 @@
 # Open NCUT
 
-面向 NCUT 校园的开源社区与基础设施项目组，致力于构建开放、轻量、可复用的校园应用与数据连接器。
+北方工业大学（NCUT）开源校园项目组，做简单好用的校园工具。
 
-## 项目一览
+## 仓库一览
 
-| 仓库 | 定位 | 技术栈 | 说明 |
-| :--- | :--- | :--- | :--- |
-| [`open-campus`](https://github.com/open-ncut/open-campus) | 应用主仓 | Rust (Axum + SQLite) / Expo Web | 校园社交软件主仓，集成 ATProto 兼容 XRPC 后端与前端工作流 |
-| [`dlxy-reader`](https://github.com/open-ncut/dlxy-reader) | 数据源库 | Rust | 哆啦校园「校圈」只读客户端库，支持时间线、帖子详情、评论与热榜拉取 |
-| [`social-app`](https://github.com/open-ncut/social-app) | 上游 Fork | TypeScript / React Native / Expo | 基于 `bluesky-social/social-app` 定制的客户端（`open-campus` 分支） |
+- [`open-campus`](https://github.com/open-ncut/open-campus)：校园社交主仓（Rust 后端 + Web 前端）
+- [`dlxy-reader`](https://github.com/open-ncut/dlxy-reader)：读取哆啦校园「校圈」内容的 Rust 只读库
+- [`social-app`](https://github.com/open-ncut/social-app)：基于 Bluesky 改的客户端（`open-campus` 分支）
 
-## 架构关系
-
-```mermaid
-flowchart LR
-  DLXY["哆啦校园 校圈"] --> Reader["dlxy-reader (Rust lib)"]
-  Reader --> Server["open-campus / server (Axum + SQLite)"]
-  Server <-->|ATProto XRPC| Client["social-app (open-campus 分支)"]
-```
+数据流：`哆啦校园 → dlxy-reader → open-campus 后端 ↔ social-app 前端`
 
 ## 快速体验
 
 ```bash
 git clone --recursive https://github.com/open-ncut/open-campus.git
-cd open-campus
-just dev
+cd open-campus && just dev
 ```
 
-更多开发与部署说明请参见 [`open-campus/README.md`](https://github.com/open-ncut/open-campus#readme)。
+详细用法见 [`open-campus/README.md`](https://github.com/open-ncut/open-campus#readme)。
 
 ## 参与贡献
 
-- **提交问题或建议**：欢迎在对应仓库下提交 Issue。
-- **提交代码**：Fork 目标仓库后基于默认开发分支创建特性分支，提交遵循 Conventional Commits（`feat:`、`fix:`、`docs:`、`chore:`），并确保本地检查与 CI 通过。
-- **合规与隐私边界**：组织内所有校园数据源与工具均坚持只读优先、不收集/不提交个人敏感凭据的原则。如发现安全或隐私问题，请参阅 [SECURITY.md](https://github.com/open-ncut/.github/blob/main/SECURITY.md)。
+- **提建议或代码**：欢迎发 Issue 或 PR，提交信息写清楚，改完跑通本地检查和测试。
+- **文档规范**：组织内所有文档必须用**简单直白的语言**，**单篇阅读 < 1 分钟**，**全部文档总阅读 < 10 分钟**。
+- **隐私与安全**：只读公开信息，不收集、不提交个人账号和凭据。发现安全问题请看 [SECURITY.md](https://github.com/open-ncut/.github/blob/main/SECURITY.md)。
